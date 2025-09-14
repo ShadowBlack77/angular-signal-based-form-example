@@ -1,0 +1,142 @@
+<div>
+  <h1>Company Form</h1>
+
+  <form (ngSubmit)="onSubmit()">
+    <div>
+      <input
+        type="text"
+        placeholder="Nazwa Firmy"
+        [control]="companyForm.name"
+      >
+      @if (companyForm.name().dirty() || companyForm.name().touched()) {
+        @for (error of companyForm.name().errors(); track $index) {
+          <p>{{ error.message }}</p>
+        }
+      }
+    </div>
+    <div>
+      <input
+        type="text"
+        placeholder="NIP"
+        [control]="companyForm.nip"
+      >
+      @if (companyForm.nip().dirty() || companyForm.nip().touched()) {
+        @for (error of companyForm.nip().errors(); track $index) {
+          <p>{{ error.message }}</p>
+        }
+      }
+    </div>
+    @if (isPreview()) {
+      <div>
+        <input
+          type="text"
+          placeholder="Status info podatnika"
+          [control]="companyForm.statusOfTaxablePerson"
+        >
+        @for (error of companyForm.statusOfTaxablePerson().errors(); track $index) {
+          <p>{{ error.message }}</p>
+        }
+      </div>
+    }
+    <div>
+      <h2>Adres</h2>
+      <div>
+        <input
+          type="text"
+          placeholder="Kraj"
+          [control]="companyForm.address.country"
+        >
+        @for (error of companyForm.address.country().errors(); track $index) {
+          <p>{{ error.message }}</p>
+        }
+      </div>
+      <div>
+        <input
+          type="text"
+          placeholder="Miasto"
+          [control]="companyForm.address.city"
+        >
+      </div>
+      <div>
+        <input
+          type="text"
+          placeholder="Ulica"
+          [control]="companyForm.address.street"
+        >
+      </div>
+      <div>
+        <input
+          type="text"
+          placeholder="Kod pocztowy"
+          [control]="companyForm.address.postalCode"
+        >
+      </div>
+      <div>
+        <input
+          type="checkbox"
+          name="is-addresses-are-same"
+          (change)="isAddressesAreSame($event)"
+        />
+        <label>
+          Adresy są takie same
+        </label>
+      </div>
+    </div>
+    <div>
+      <h2>Adres Korespondencyjny</h2>
+      <div>
+        <input
+          type="text"
+          placeholder="Kraj"
+          [control]="companyForm.mailingAddress.country"
+        >
+        @for (error of companyForm.mailingAddress.country().errors(); track $index) {
+          <p>{{ error.message }}</p>
+        }
+      </div>
+      <div>
+        <input
+          type="text"
+          placeholder="Miasto"
+          [control]="companyForm.mailingAddress.city"
+        >
+      </div>
+      <div>
+        <input
+          type="text"
+          placeholder="Ulica"
+          [control]="companyForm.mailingAddress.street"
+        >
+      </div>
+      <div>
+        <input
+          type="text"
+          placeholder="Kod pocztowy"
+          [control]="companyForm.mailingAddress.postalCode"
+        >
+      </div>
+    </div>
+    <div>
+      <h2>Dane kontaktowe</h2>
+      @for (contact of companyFormState().contactDetails; track $index) {
+        <div>
+          <input
+            type="text"
+            placeholder="email"
+            [control]="companyForm.contactDetails[$index].email"
+          />
+        </div>
+        <div>
+          <input
+            type="text"
+            placeholder="Numer telefonu"
+            [control]="companyForm.contactDetails[$index].phoneNumber"
+          />
+        </div>
+      }
+    </div>
+    <button [disabled]="!companyForm().valid()">Zapisz</button>
+  </form>
+
+  <button (click)="addContactDetails()">ADD CONTACT</button>
+</div>

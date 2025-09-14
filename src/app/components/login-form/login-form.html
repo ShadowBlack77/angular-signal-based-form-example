@@ -1,0 +1,42 @@
+<h3>Login Form</h3>
+
+<form (ngSubmit)="onSubmit()">
+  <div>
+    <input
+      type="email"
+      placeholder="email"
+      [control]="loginForm.email"
+    />
+    @for (error of loginForm.email().errors(); track $index) {
+      <p>{{ error.message }}</p>
+    }
+  </div>
+  <div>
+    <input
+      type="password"
+      placeholder="password"
+      [control]="loginForm.password"
+    />
+    @for (error of loginForm.password().errors(); track $index) {
+      <p>{{ error.message }}</p>
+    }
+  </div>
+  <div>
+    <input
+      type="email"
+      placeholder="email"
+      [control]="loginForm.helperEmail"
+    />
+    @for (error of loginForm.helperEmail().errors(); track $index) {
+      <p>{{ error.message }}</p>
+    }
+  </div>
+  <div>
+    <input
+      type="checkbox"
+      [control]="loginForm.isHelperEmail"
+    />
+    <label>Czy email ma być wymagany</label>
+  </div>
+  <button [disabled]="loginForm().submitting() || !loginForm().valid()" type="submit">Login</button>
+</form>

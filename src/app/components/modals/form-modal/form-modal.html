@@ -1,0 +1,7 @@
+<div>
+  <ng-container #container></ng-container>
+
+  @if (objectForm) {
+    <button (click)="submit()" [disabled]="!objectForm.valid()">Dodaj</button>
+  }
+</div>

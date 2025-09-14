@@ -1,0 +1,23 @@
+<form>
+  <div>
+    <label>Nazwa Produktu</label>
+    <input
+      type="text"
+      [control]="productForm.name"
+    />
+  </div>
+  <div>
+    <label>Kategoria</label>
+    <input
+      type="text"
+      [control]="productForm.category"
+    />
+  </div>
+  <div>
+    <label>Cena</label>
+    <input
+      type="number"
+      [control]="productForm.price"
+    />
+  </div>
+</form>
